@@ -6861,6 +6861,30 @@ fn terminal_page() -> SettingsPage {
                 files: USER,
             }),
             SettingsPageItem::SettingItem(SettingItem {
+                title: n!("Send Keybindings To Shell"),
+                description: n!(
+                    "Whether to forward Ctrl+<key> shortcuts directly to the terminal shell instead of handling them as workspace keybindings."
+                ),
+                field: Box::new(SettingField {
+                    json_path: Some("terminal.send_keybindings_to_shell"),
+                    pick: |settings_content| {
+                        settings_content
+                            .terminal
+                            .as_ref()?
+                            .send_keybindings_to_shell
+                            .as_ref()
+                    },
+                    write: |settings_content, value, _| {
+                        settings_content
+                            .terminal
+                            .get_or_insert_default()
+                            .send_keybindings_to_shell = value;
+                    },
+                }),
+                metadata: None,
+                files: USER,
+            }),
+            SettingsPageItem::SettingItem(SettingItem {
                 title: n!("Copy On Select"),
                 description: n!(
                     "Whether selecting text in the terminal automatically copies to the system clipboard."
