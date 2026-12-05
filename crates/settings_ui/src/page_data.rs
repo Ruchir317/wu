@@ -6839,7 +6839,7 @@ fn terminal_page() -> SettingsPage {
         ]
     }
 
-    fn behavior_settings_section() -> [SettingsPageItem; 6] {
+    fn behavior_settings_section() -> [SettingsPageItem; 7] {
         [
             SettingsPageItem::SectionHeader(n!("Behavior Settings")),
             SettingsPageItem::SettingItem(SettingItem {
