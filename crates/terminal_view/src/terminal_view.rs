@@ -271,12 +271,13 @@ impl TerminalView {
             )
         });
 
+        let intercept_keystroke = cx.listener(Self::intercept_keystroke);
         let subscriptions = vec![
             focus_in,
             focus_out,
             cx.observe(&blink_manager, |_, _, cx| cx.notify()),
             cx.observe_global::<SettingsStore>(Self::settings_changed),
-            cx.intercept_keystrokes(cx.listener(Self::intercept_keystroke)),
+            cx.intercept_keystrokes(intercept_keystroke),
         ];
 
         Self {
