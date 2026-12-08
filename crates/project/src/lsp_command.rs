@@ -6176,7 +6176,7 @@ mod tests {
         let offset = snapshot.len();
         assert_eq!(completion_replace_range(&snapshot, offset), 13..15);
 
-        let empty_offset = 13;
+        let empty_offset = 12;
         assert_eq!(
             completion_replace_range(&snapshot, empty_offset),
             empty_offset..empty_offset
