@@ -6166,7 +6166,7 @@ fn completion_replace_range(snapshot: &BufferSnapshot, offset: usize) -> Range<u
 #[cfg(test)]
 mod tests {
     use super::completion_replace_range;
-    use gpui::TestAppContext;
+    use gpui::{AppContext, TestAppContext};
     use language::Buffer;
 
     #[gpui::test]
