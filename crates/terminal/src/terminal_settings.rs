@@ -3,7 +3,7 @@ use gpui::{FontFallbacks, FontFeatures, FontWeight, Pixels};
 use schemars::JsonSchema;
 use serde::{Deserialize, Serialize};
 
-pub use settings::AlternateScroll;
+pub use settings::{AlternateScroll, RightClickBehavior};
 
 use settings::{
     IntoGpui, PathHyperlinkRegex, RegisterSetting, ShowScrollbar, TerminalBell, TerminalBlink,
@@ -36,6 +36,7 @@ pub struct TerminalSettings {
     pub copy_on_select: bool,
     pub keep_selection_on_copy: bool,
     pub open_links_in_mouse_mode: bool,
+    pub right_click_behavior: RightClickBehavior,
     pub button: bool,
     pub dock: TerminalDockPosition,
     pub starts_open: bool,
@@ -108,6 +109,7 @@ impl settings::Settings for TerminalSettings {
             copy_on_select: user_content.copy_on_select.unwrap(),
             keep_selection_on_copy: user_content.keep_selection_on_copy.unwrap(),
             open_links_in_mouse_mode: user_content.open_links_in_mouse_mode.unwrap(),
+            right_click_behavior: user_content.right_click_behavior.unwrap(),
             button: user_content.button.unwrap(),
             dock: user_content.dock.unwrap(),
             starts_open: user_content.starts_open.unwrap(),

@@ -892,6 +892,14 @@ impl VsCodeSettings {
             font_weight: None,
             keep_selection_on_copy: None,
             open_links_in_mouse_mode: None,
+            right_click_behavior: self
+                .read_string("terminal.integrated.rightClickBehavior")
+                .and_then(|value| match value.as_str() {
+                    "copyPaste" => Some(settings::RightClickBehavior::CopyOrPaste),
+                    "paste" => Some(settings::RightClickBehavior::Paste),
+                    "default" | "selectWord" => Some(settings::RightClickBehavior::ContextMenu),
+                    _ => None,
+                }),
             line_height: self
                 .read_f32("terminal.integrated.lineHeight")
                 .map(|lh| TerminalLineHeight::Custom(lh)),

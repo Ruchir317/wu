@@ -37,7 +37,7 @@ use terminal::{
     Clear, Copy, Event, HoveredWord, MaybeNavigationTarget, Modes, Paste, PasteText, Point, Range,
     ScrollLineDown, ScrollLineUp, ScrollPageDown, ScrollPageUp, ScrollToBottom, ScrollToTop,
     Search, ShowCharacterPalette, TaskState, TaskStatus, Terminal, TerminalBounds, ToggleViMode,
-    terminal_settings::{CursorShape, TerminalSettings},
+    terminal_settings::{CursorShape, RightClickBehavior, TerminalSettings},
 };
 use terminal_element::TerminalElement;
 use terminal_panel::TerminalPanel;
@@ -1366,13 +1366,33 @@ impl Render for TerminalView {
                 MouseButton::Right,
                 cx.listener(|this, event: &MouseDownEvent, window, cx| {
                     if !this.terminal.read(cx).mouse_mode(event.modifiers.shift) {
-                        let had_selection = this.terminal.read(cx).last_content.selection.is_some();
-                        if !had_selection {
-                            this.terminal.update(cx, |terminal, _| {
-                                terminal.select_word_at_event_position(event);
-                            });
+                        match TerminalSettings::get_global(cx).right_click_behavior {
+                            RightClickBehavior::CopyOrPaste => {
+                                let had_selection =
+                                    this.terminal.read(cx).last_content.selection.is_some();
+                                if had_selection {
+                                    this.copy(&Copy, window, cx);
+                                    this.terminal.update(cx, |terminal, cx| {
+                                        terminal.clear_selection(cx);
+                                    });
+                                } else {
+                                    this.paste(&Paste, window, cx);
+                                }
+                            }
+                            RightClickBehavior::Paste => {
+                                this.paste(&Paste, window, cx);
+                            }
+                            RightClickBehavior::ContextMenu => {
+                                let had_selection =
+                                    this.terminal.read(cx).last_content.selection.is_some();
+                                if !had_selection {
+                                    this.terminal.update(cx, |terminal, _| {
+                                        terminal.select_word_at_event_position(event);
+                                    });
+                                }
+                                this.deploy_context_menu(event.position, window, cx);
+                            }
                         }
-                        this.deploy_context_menu(event.position, window, cx);
                         cx.notify();
                     }
                 }),
