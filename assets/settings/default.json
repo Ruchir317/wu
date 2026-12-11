@@ -1773,6 +1773,9 @@
     // instead, and hyperlinks can still be opened with shift-cmd-click
     // (shift-ctrl-click).
     "open_links_in_mouse_mode": true,
+    // What happens when right-clicking in the terminal:
+    // "copy_or_paste" (default), "paste", or "context_menu".
+    "right_click_behavior": "copy_or_paste",
     // Whether to show the terminal button in the status bar
     "button": true,
     // Any key-value pairs added to this list will be added to the terminal's

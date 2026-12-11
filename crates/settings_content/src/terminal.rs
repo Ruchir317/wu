@@ -175,6 +175,10 @@ pub struct TerminalSettingsContent {
     ///
     /// Default: true
     pub open_links_in_mouse_mode: Option<bool>,
+    /// What happens when right-clicking in the terminal.
+    ///
+    /// Default: copy_or_paste
+    pub right_click_behavior: Option<RightClickBehavior>,
     /// Whether to show the terminal button in the status bar.
     ///
     /// Default: true
@@ -243,12 +247,24 @@ crate::fallible_options::flattened_deserialize!(TerminalSettingsContent {
     options: {
         font_size, font_family, font_fallbacks, line_height, font_features, font_weight,
         cursor_shape, blinking, alternate_scroll, option_as_meta, copy_on_select,
-        keep_selection_on_copy, open_links_in_mouse_mode, button, dock, starts_open, flexible,
+        keep_selection_on_copy, open_links_in_mouse_mode, right_click_behavior, button, dock,
+        starts_open, flexible,
         default_width, default_height, max_scroll_history_lines, scroll_multiplier, toolbar,
         scrollbar, minimum_contrast, show_count_badge, bell,
     },
     defaults: {},
 });
+
+#[derive(
+    Copy, Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq, JsonSchema, MergeFrom,
+)]
+#[serde(rename_all = "snake_case")]
+pub enum RightClickBehavior {
+    #[default]
+    CopyOrPaste,
+    Paste,
+    ContextMenu,
+}
 
 /// Shell configuration to open the terminal with.
 #[derive(
