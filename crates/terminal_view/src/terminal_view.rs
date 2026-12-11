@@ -1372,9 +1372,6 @@ impl Render for TerminalView {
                                     this.terminal.read(cx).last_content.selection.is_some();
                                 if had_selection {
                                     this.copy(&Copy, window, cx);
-                                    this.terminal.update(cx, |terminal, cx| {
-                                        terminal.clear_selection(cx);
-                                    });
                                 } else {
                                     this.paste(&Paste, window, cx);
                                 }
