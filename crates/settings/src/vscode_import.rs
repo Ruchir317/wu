@@ -895,9 +895,11 @@ impl VsCodeSettings {
             right_click_behavior: self
                 .read_string("terminal.integrated.rightClickBehavior")
                 .and_then(|value| match value.as_str() {
-                    "copyPaste" => Some(settings::RightClickBehavior::CopyOrPaste),
-                    "paste" => Some(settings::RightClickBehavior::Paste),
-                    "default" | "selectWord" => Some(settings::RightClickBehavior::ContextMenu),
+                    "copyPaste" => Some(settings_content::RightClickBehavior::CopyOrPaste),
+                    "paste" => Some(settings_content::RightClickBehavior::Paste),
+                    "default" | "selectWord" => {
+                        Some(settings_content::RightClickBehavior::ContextMenu)
+                    }
                     _ => None,
                 }),
             line_height: self
